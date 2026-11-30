@@ -3,6 +3,8 @@ import ollieIcon from '../assets/work/ollie-icon.webp';
 import booklite from '../assets/work/booklite.webp';
 import preppedIcon from '../assets/work/prepped-icon.webp';
 import yellowStore from '../assets/work/yellow-store.webp';
+import nordicPrices from '../assets/work/nordic-prices.webp';
+import nordicPricesIcon from '../assets/work/nordic-prices-icon.webp';
 import obsidianPrint from '../assets/work/obsidian-print.webp';
 import obsidianPrintIcon from '../assets/work/obsidian-print-icon.webp';
 import bitcoinSimulator from '../assets/work/bitcoin-simulator.webp';
@@ -100,6 +102,25 @@ const details: Record<string, ProjectDetail> = {
     "image": { "src": yellowStore, "alt": "Yellow Shop met zoekveld en actuele Lidl-prijsdalingen" },
     "schemaType": "WebApplication"
   },
+  "nordic-prices": {
+    "summary": "JYSK-prijzen en hun verloop.",
+    "name": "Nordic Prices",
+    "description": "Nordic Prices volgt dagelijks de prijzen van JYSK in Nederland en Duitsland.",
+    "platform": "Web",
+    "kind": "Eigen product",
+    "reason": "Ik wilde bij een JYSK-aanbieding kunnen terugzien wat het product eerder kostte.",
+    "paragraphs": [
+      "Zoek een product op om te zien wat het nu kost en hoe de prijs zich heeft ontwikkeld. Je kunt ook door de recente prijsdalingen bladeren.",
+      "Nordic Prices is onafhankelijk van JYSK. Voor je aankoop en de actuele voorraad ga je naar JYSK."
+    ],
+    "action": {
+      "href": "https://nordicprices.com/nl/nl",
+      "label": "Open Nordic Prices"
+    },
+    "icon": { "src": nordicPricesIcon, "alt": "" },
+    "image": { "src": nordicPrices, "alt": "De Nederlandse homepage van Nordic Prices met zoekveld en JYSK-producten met prijzen" },
+    "schemaType": "WebApplication"
+  },
   "obsidian-print": {
     "summary": "Printen vanuit Obsidian, zonder omweg.",
     "name": "Obsidian Print",
@@ -161,6 +182,6 @@ const details: Record<string, ProjectDetail> = {
 
 export const work: WorkItem[] = Object.entries(details).map(([slug, detail]) => ({ ...detail, slug, href: `/${slug}/` }));
 
-export const featuredWork = ["ollie", "booklite", "prepped", "yellow-store", "obsidian-print"].flatMap(slug => work.filter(item => item.slug === slug));
+export const featuredWork = ["ollie", "booklite", "prepped", "yellow-store", "obsidian-print", "nordic-prices"].flatMap(slug => work.filter(item => item.slug === slug));
 
 export const studiozoek = { href: "https://studiozoek.nl/", image: { src: studiozoekShot, alt: "De website van Studiozoek met een voorbeeld van een kapsalonwebsite" } };
