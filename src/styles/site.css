@@ -277,17 +277,17 @@ dd {
 .work-gallery {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 40px 24px;
 }
 
 .work-tile {
-  grid-column: span 2;
+  grid-column: span 3;
   order: 1;
 }
 
 .work-tile.featured-tile {
-  grid-column: span 3;
+  grid-column: span 6;
   order: 0;
 }
 
@@ -310,6 +310,7 @@ dd {
 }
 
 .icon-tile .work-picture {
+  grid-template-rows: minmax(0, 1fr);
   display: grid;
   place-items: center;
 }
