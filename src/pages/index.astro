@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { featuredWork, studiozoek, type WorkItem } from '../data/work';
+import { studiozoek } from '../data/work';
 import { courses } from '../data/courses';
 import { profile } from '../data/profile';
-import Cow from '../components/site/Cow.astro';
+import Pass from '../components/site/Pass.astro';
+import Portfolio from '../components/site/Portfolio.astro';
 import VanRoute from '../components/site/VanRoute.astro';
 import portrait from '../assets/site/marijn.webp';
 const description = 'Marijn Bent bouwt software, deelt veel ervan als open source, maakt websites met Studiozoek en geeft praktische cursussen in AI en blockchain.';
@@ -16,65 +17,106 @@ const schema = {
     { '@type': 'Person', '@id': person, name: profile.name, url: profile.website, email: profile.email, telephone: profile.phone, image: new URL(portrait.src, profile.website).href, description, jobTitle: 'Softwareontwikkelaar en oprichter van Studiozoek', worksFor: { '@type': 'Organization', '@id': 'https://studiozoek.nl/#organization', name: 'Studiozoek', url: 'https://studiozoek.nl/' }, knowsAbout: ['Softwareontwikkeling', 'Webontwikkeling', 'Kunstmatige intelligentie', 'Blockchain', 'Open source'], sameAs: [profile.github] },
   ],
 };
-const featured = (item: WorkItem) => ['booklite', 'yellow-store'].includes(item.slug);
-const picture = (item: WorkItem) => featured(item) ? item.image : item.icon ?? item.image;
-const tile = (item: WorkItem) => item.icon && !featured(item)
-  ? { widths: [160, 320, 512], sizes: '(max-width: 760px) 70px, 210px' }
-  : featured(item)
-    ? { widths: [480, 800, 1200], sizes: '(max-width: 760px) 100vw, (max-width: 1392px) 50vw, 660px' }
-    : { widths: [176, 480, 800], sizes: '(max-width: 760px) 88px, (max-width: 1392px) 33vw, 432px' };
 ---
 <SiteLayout title="Marijn Bent — software, open source en cursussen" description={description} schema={schema}>
-  <section class="hero wrap">
-    <h1>Marijn Bent</h1>
-    <div class="hero-intro">
-      <p>Ik bouw software en websites, geef cursussen in AI en blockchain en hou van koeien. Mijn bus bouwde ik zelf.</p>
-      <div class="actions"><a class="button" href="#werk">Bekijk mijn werk</a><a class="scribble story-link" href="#buiten">Over die bus…</a></div>
-    </div>
-    <div class="hero-person"><Image src={portrait} alt="Marijn Bent" widths={[340, 460]} sizes="(max-width: 760px) 340px, 420px" loading="eager" fetchpriority="high" /><Cow /></div>
-  </section>
-
-  <section class="work wrap" id="werk">
-    <h2 class="work-head">Wat ik maak</h2>
-    <ul class="work-gallery">
-      {featuredWork.map(item => <li class:list={['work-tile', { 'featured-tile': featured(item), 'icon-tile': !!item.icon && !featured(item) }]}><a href={item.href}>{picture(item) && <div class="work-picture"><Image src={picture(item)!.src} alt={picture(item)!.alt} {...tile(item)} /></div>}<div class="work-caption"><h3>{item.name}<span aria-hidden="true">↗</span></h3><p>{item.summary ?? item.description}</p><span class="kind">{item.kind}</span></div></a></li>)}
-    </ul>
-  </section>
-
-  <section class="outside wrap" id="buiten">
-    <div class="outside-story">
-      <h2>Richting<br />Kirgizië</h2>
-      <p>Van een Ford Transit bouwde ik zelf een camper, met een volwaardig bed, een keuken, een oventje en een wc. Daarmee ging ik op reis richting Kirgizië. In Armenië sprong ik weg voor een hond die op me afstormde. Daarbij brak ik mijn been.</p>
-      <p class="scribble">Dat stond niet op de route.</p>
-    </div>
-    <VanRoute />
-  </section>
-
-  <section class="studio" id="studiozoek">
-    <div class="wrap studio-grid">
-      <div>
-        <h2>Studiozoek</h2>
-        <p>Mijn bedrijf. Ik ontwerp, bouw en beheer websites voor zzp’ers en kleine bedrijven, inclusief hosting, e-mail en onderhoud.</p>
-        <p>De software achter Studiozoek bouw ik ook zelf: van contactbeheer tot de controles voordat een website live gaat.</p>
-        <a class="button" href={studiozoek.href}>Naar studiozoek.nl</a>
+  <section class="landscape">
+    <div class="wrap greeting">
+      <h1>Hoi, ik ben Marijn.</h1>
+      <p>Ik bouw software en websites en geef cursussen in AI en blockchain. En ik hou van koeien.</p>
+      <div class="actions">
+        <a class="button" href="#werk">Bekijk mijn werk</a>
+        <a class="text-link" href="#buiten">Over die bus</a>
       </div>
-      <Image class="shot" src={studiozoek.image.src} alt={studiozoek.image.alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, min(58vw, 780px)" />
     </div>
+    <Pass />
   </section>
-
-  <section class="teach wrap" id="cursussen">
-    <div class="teach-head">
-      <h2>Cursussen</h2>
-      <p>Een dag zelf doen in plaats van luisteren. In een kleine groep, zodat ik met iedereen kan meekijken.</p>
+  <Portfolio />
+  <section class="wrap pair" id="studiozoek">
+    <div>
+      <h2>Studiozoek</h2>
+      <p>Met mijn bedrijf Studiozoek ontwerp, bouw en beheer ik websites voor zzp’ers en kleine bedrijven. Ik regel ook de hosting, e-mail en het onderhoud.</p>
+      <p>De software erachter bouw ik zelf, van contactbeheer tot de controles voor een website live gaat.</p>
+      <a class="text-link" href={studiozoek.href}>Naar studiozoek.nl</a>
     </div>
-    <div class="teach-list">
+    <a href={studiozoek.href}>
+      <Image class="shot" src={studiozoek.image.src} alt={studiozoek.image.alt} widths={[480, 800, 1200]} sizes="(max-width: 850px) 100vw, min(48vw, 680px)" />
+    </a>
+  </section>
+  <section class="wrap pair" id="cursussen">
+    <div>
+      <h2>Cursussen</h2>
+      <p>Je gaat een dag zelf aan de slag. Ik geef les in kleine groepen, zodat ik met iedereen kan meekijken.</p>
+      <a class="text-link" href="/cursussen/">Alle cursussen</a>
+    </div>
+    <div class="courses">
       {courses.map(course => (
-        <a class="teach-item" href={`/cursussen/${course.slug}/`}>
+        <a href={`/cursussen/${course.slug}/`}>
           <h3>{course.title}</h3>
           <p>{course.short}</p>
-          <span class="more">Bekijk het programma</span>
         </a>
       ))}
     </div>
   </section>
+  <section class="wrap pair" id="buiten">
+    <div>
+      <h2>Richting Kirgizië</h2>
+      <p>Van een Ford Transit bouwde ik zelf een camper, met een bed, een keuken, een oventje en een wc. Daarmee reed ik richting Kirgizië.</p>
+      <p>In Armenië sprong ik weg voor een hond die op me afstormde. Ik brak mijn been.</p>
+      <p>Dat stond niet op de route.</p>
+    </div>
+    <VanRoute />
+  </section>
 </SiteLayout>
+<style>
+  .landscape {
+    position: relative;
+    max-width: 1980px;
+    margin-inline: auto;
+    overflow: hidden;
+    background: var(--sky);
+    min-height: clamp(585px, 46vw, 910px);
+  }
+  .greeting {padding-block: clamp(172px, 13.2vw, 250px) 150px}
+  .greeting h1 {font-size: clamp(48px, 4.95vw, 80px); letter-spacing: -.05em}
+  .greeting p {
+    font-size: clamp(19px, 1.65vw, 25px);
+    max-width: 22em;
+    letter-spacing: -.017em;
+    margin: 24px 0 28px;
+  }
+  .actions {font-size: 17px}
+  .actions .button {padding-inline: 25px; min-height: 52px; font-size: inherit}
+  .pair {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    gap: 8%;
+    align-items: center;
+    padding-block: var(--section);
+  }
+  #studiozoek, #buiten {background: var(--tone)}
+  .pair h2 {margin-bottom: 26px}
+  .pair p {max-width: 43ch}
+  .pair p + p {margin-top: 16px}
+  .pair .text-link {display: inline-block; margin-top: 24px; font-size: var(--text)}
+  .courses {display: grid; gap: 34px}
+  .courses p {margin-top: 10px}
+  .courses a:is(:hover, :focus-visible) h3 {text-decoration: underline; text-underline-offset: .15em}
+  @media(max-width: 1050px) {
+    .greeting p {max-width: 45vw}
+    .landscape {min-height: 565px}
+  }
+  @media(max-width: 850px) {
+    .pair {grid-template-columns: 1fr; gap: 38px}
+    .pair p {max-width: 55ch}
+    .greeting {padding-top: 134px}
+    .actions {font-size: 16px; gap: 18px}
+    .actions .button {padding-inline: 18px; min-height: 48px}
+    .landscape {min-height: 534px}
+  }
+  @media(max-width: 740px) {
+    .greeting {padding-block: 152px clamp(290px, 71vw, 445px)}
+    .greeting h1 {font-size: clamp(31px, 9.65vw, 48px)}
+    .greeting p {font-size: 18px; max-width: 24em; line-height: 1.43; margin: 16px 0 22px}
+    .actions {font-size: 15px}
+  }
+</style>

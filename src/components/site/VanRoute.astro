@@ -68,10 +68,10 @@
   </g>
   <g class="arrive">
     <text class="l" font-weight="700" font-size="26" fill="var(--ink)" x="430" y="284" text-anchor="middle">Armenië</text>
-    <text class="note" x="430" y="316" text-anchor="middle" font-size="30" fill="var(--accent)">been gebroken</text>
+    <text class="note" x="430" y="316" text-anchor="middle" font-size="25" fill="var(--accent)">been gebroken</text>
   </g>
   <g class="note-built">
-    <text class="note" x="236" y="78" font-size="30" fill="var(--accent)">zelf gebouwd</text>
+    <text class="note" x="236" y="78" font-size="25" fill="var(--accent)">zelf gebouwd</text>
     <path d="M230 72c-20 2-32 10-38 24m0 0-6-10m6 10 10-6" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>
@@ -89,7 +89,7 @@
   }
 </script>
 <style>
-  .note { font-family: var(--font-hand); font-weight: 500; }
+  .note { font-family: var(--font-sans); font-weight: 600; }
   .van-body, .wheel, .stop, .burst, .dog, .tail, .puff { transform-box: fill-box; transform-origin: center; }
   .van-body { transform-origin: bottom; }
   .tail { transform-origin: left bottom; }
@@ -122,7 +122,7 @@
   @keyframes rise { from { translate: 0 18px; } }
   @keyframes wag { to { rotate: -18deg; } }
   @media (max-width: 760px) {
-    .note { font-size: 44px; }
+    .note { font-size: 36px; }
     .van-route .l { font-size: 36px; }
     .stop, .burst { transform: scale(1.25); }
     .dog-size { transform-box: fill-box; transform-origin: left center; transform: scale(1.25); }

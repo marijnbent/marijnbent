@@ -3,11 +3,12 @@ import '../styles/site.css';
 import type { ImageMetadata } from 'astro';
 import { Font, Image, getImage } from 'astro:assets';
 import { profile } from '../data/profile';
+import Cow from '../components/site/Cow.astro';
 import portrait from '../assets/site/marijn.webp';
 interface Props { title: string; description: string; image?: ImageMetadata; article?: boolean; index?: boolean; schema?: Record<string, unknown>; contact?: { title: string; text: string; email: string } }
 const { title, description, image = portrait, index = true, schema, contact, article = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, profile.website).href;
-const share = await getImage({ src: image, width: Math.min(image.width, 1200), format: 'jpg', background: '#f3f3f0' });
+const share = await getImage({ src: image, width: Math.min(image.width, 1200), format: 'jpg', background: '#fffcf2' });
 const shareUrl = new URL(share.src, profile.website).href;
 const path = Astro.url.pathname;
 const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefined);
@@ -22,7 +23,7 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefine
     {index ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/cow-favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-sans" preload />
-    <Font cssVariable="--font-hand" />
+    <Font cssVariable="--font-display" preload />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:locale" content="nl_NL" />
     <meta property="og:site_name" content={profile.name} />
@@ -36,10 +37,10 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefine
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
     {index && <script is:inline defer src="https://analytics.cowsandbytes.com/script.js" data-website-id="4effb6d5-fab0-4937-bdbc-3b3e6de7e0a5"></script>}
   </head>
-  <body>
+  <body class:list={{ home: path === '/' }}>
     <a href="#inhoud" class="skip-link">Naar inhoud</a>
     <header class="bar wrap">
-      <a href="/" class="wordmark"><img src="/cow-favicon.svg" alt="" width="32" height="32" />Marijn Bent</a>
+      <a href="/" class="wordmark"><Image src={portrait} width={44} densities={[1, 2]} loading="eager" alt="" />Marijn Bent</a>
       <nav aria-label="Hoofdnavigatie">
         <a href="/#werk">Werk</a>
         <a href="/#studiozoek">Studiozoek</a>
@@ -47,7 +48,10 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefine
         <a href="/gidsen" aria-current={current('/gidsen')}>Gidsen</a>
         <a class="wide-only" href={profile.github}>GitHub</a>
       </nav>
-      <a class="button small" href={profile.phoneHref}>Bel Marijn</a>
+      <a class="button small" href={profile.phoneHref}>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3q0-1-1-1.6l-4-1.5q-1-.4-2 .6l-1 1a17 17 0 0 1-5-5l1-1q1-1 .6-2l-1.5-4Q8 3 6 3Z"/></svg>
+        Bel Marijn
+      </a>
     </header>
     <main id="inhoud"><slot /></main>
     <footer class="foot wrap">
@@ -55,9 +59,10 @@ const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefine
       <ul class="foot-links">
         <li><a href={profile.phoneHref}>{profile.phone}</a></li>
         <li><a href={contact?.email ?? `mailto:${profile.email}`}>{profile.email}</a></li>
-        <li><a href={profile.github}>github.com/marijnbent</a></li>
-        <li><a href="https://studiozoek.nl/">studiozoek.nl</a></li>
+        <li><a href={profile.github}>GitHub</a></li>
+        <li><a href="https://studiozoek.nl/">Studiozoek</a></li>
       </ul>
+      <Cow />
     </footer>
   </body>
 </html>

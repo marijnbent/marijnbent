@@ -1,0 +1,161 @@
+---
+const pines = [
+  [16,528,1.3],[57,516,.74],[82,517,.5],[122,527,.41],[603,471,.45],[625,468,.76],
+  [650,467,.55],[685,468,1.15],[720,470,.6],[855,441,.7],[882,441,1.2],[921,441,.74],
+  [1224,422,.92],[1264,420,1.62],[1308,420,1.28],[1354,425,2.38],[1408,434,1.8],[1442,432,2.9]
+];
+const trees = Array.from({length:115}, (_,i) => ({
+  x: 550 + i*8, y: 465-i*.68+Math.sin(i*.14)*14, scale: .13+Math.abs(Math.sin(i*17))*.25
+}));
+---
+<div class="scene">
+  <svg aria-hidden="true" viewBox="0 0 1440 620" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="fir">
+        <path d="M-2 0v-18l-28 3 12-14-6 1 11-16-9 2 12-19-6 2 9-16-5 2 12-36 11 35-5-2 12 20-7-3 10 18-7-3 11 17-8-3 12 16-27-4V0Z"/>
+      </g>
+      <g id="cattle" fill="#122f2b">
+        <path d="m-31-31 4 25-2 6h6l6-29 28-1 4 24-1 6h6l3-32Z"/>
+        <path d="M-28-39q7-6 21-4l26-1 12 5-6 19-1 15 1 5h-5l-5-19c-10 4-24 4-35-1l-9 20h-5l4-16-3-15q0-5 5-8" fill="#fffbed"/>
+        <path d="M-30-29q1-18 17-15-6 5-3 10t-6 10l-6 10Zm27 13c-4-7 6-7 6-15-1-5 7-5 10 1l2 11Zm25-6-4-10q-8-2-6-12l16 1 5 5Z"/>
+        <path d="M26-42q11 1 13 12l6 8-7 4-9-5-9-6M-29-39q-7 5-6 18l-3 9-2-3 3-10q-2-11 8-14Z"/>
+        <path d="m37-33 10-1q-2 5-9 5m-6-2-10-4q3 8 11 7"/>
+      </g>
+      <g id="cloud" fill="#fffdf0">
+        <path d="M0 0q1-9 26-9 9-14 26-12 5-27 31-23 13 1 18 13 16-1 24 11 29-8 39 10 33 0 39 10Z"/>
+      </g>
+      <g id="tire">
+        <circle r="23" fill="#102f30"/><circle r="13" fill="#94aca4"/><circle r="10" fill="#fcf7df"/><circle r="5" fill="#25423c"/>
+      </g>
+      <pattern id="flowers" width="103" height="51" patternUnits="userSpaceOnUse">
+        <path d="m16 44 2-12 2 12 7-8-4 9m45-27 2-11 3 9 10-6-7 9" fill="#447856"/>
+        <path d="m49 39-2-10m4 10 5-6" stroke="#719858" stroke-width="2"/>
+        <circle cx="47" cy="27" r="3" fill="#ffd160"/><circle cx="55" cy="32" r="2" fill="#fff9cd"/>
+      </pattern>
+    </defs>
+    <g class="stars" fill="#ffeec0">
+      {Array.from({ length: 42 }, (_, i) => <circle cx={680 + i * 18} cy={95 + (i * 73) % 191} r={i % 4 === 0 ? 2.5 : 1.4} />)}
+    </g>
+    <circle class="sun" cx="1088" cy="244" r="114" fill="#ffbf51"/>
+    <g class="moon" fill="#dac49e">
+      <circle cx="1043" cy="202" r="21"/>
+      <circle cx="1084" cy="169" r="11"/>
+      <circle cx="1152" cy="222" r="16"/>
+      <circle cx="1131" cy="245" r="7"/>
+    </g>
+    <g class="clouds">
+    <use href="#cloud" transform="translate(1212 184) scale(.83)"/>
+    <use href="#cloud" transform="translate(666 286) scale(.74)"/>
+    <use href="#cloud" transform="translate(871 205) scale(.44)"/>
+    <g stroke="#163c36" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M766 181q9-2 15 6 2-10 15-12m-58 30q7-1 12 4 2-7 10-9m61-47q6 0 11 4 1-6 9-9"/>
+    </g>
+    </g>
+    <g class="valley">
+    <path fill="#8bbec2" d="m480 455 93-57 43 2 82-66 37 10 73-64 61 24 49-46 60 59 89-79 32 19 52-59 31 45 38 25 36-26 83 63 101-96v320H480Z"/>
+    <path fill="#598e9a" d="m525 466 146-67 58-19 83-77 29-12 66-92 35 42 13-1 53 73 70 27 31-47 76-61 34-56 49 67 21 9 43 50 108 16v170Z"/>
+    <path fill="#366e78" d="m680 435 122-102 44-25 61-109-16 67 14-9-23 56 41-21 25 25 60-4 65 15 103-60 43-92-10 96 24 8-41 27-27 58-207 46Z"/>
+    <path fill="#fdf9e8" d="m808 307 33-16 66-92 35 42 13-1 53 73-57-47 11 27-47-43 8 32-19-26-31 35 12-34-37 47 7-18Zm314-23 63-52 34-56 49 67 21 9 21 28-47-22-25-24 6 30-29-42-10 36-9-14-37 48 10-31Z"/>
+    <path d="m481 476 92-46 109-21 50-37 64 19 72-37 65-19 49 10 69-22 146 35 103-51 140-23v217Z" fill="#4d897c"/>
+    <path d="M314 548Q484 461 586 455T814 422Q947 372 1124 401T1440 323V620H0V472Q135 495 314 548" fill="#b9cf79"/>
+    <g fill="#36705d">{trees.map(({x,y,scale}) => <use href="#fir" transform={`translate(${x} ${y}) scale(${scale})`}/>)}</g>
+    <path fill="#568d58" d="M0 471Q246 488 348 513C586 466 756 454 932 422Q1174 389 1440 370V620H0Z"/>
+    <path fill="#98ba62" d="M0 510Q288 562 697 473T1440 383V620H0Z"/>
+    <g fill="#235440">{pines.map(([x,y,scale]) => <use href="#fir" transform={`translate(${x} ${y}) scale(${scale})`}/>)}</g>
+    <path fill="#ffd98d" d="M1440 416C1242 414 1017 438 837 450S569 509 740 522 917 551 680 620H980Q1119 513 798 505C608 495 754 472 895 468Q1160 467 1440 440Z"/>
+    </g>
+    <g class="camper" transform="translate(962 314) rotate(-2 130 140)">
+      <ellipse cx="134" cy="144" rx="146" ry="7" fill="#6f7442" opacity=".58"/>
+      <path fill="#163934" d="M20 17v-6h13V6h-8V2h132v4h-8v5h17v6ZM40 6v5h102V6Z" fill-rule="evenodd"/>
+      <path fill="#fdf3d7" stroke="#153934" stroke-width="5" stroke-linejoin="round" d="M3 121V33Q3 16 21 16h161q14 0 23 14l29 47 20 9q8 4 8 16v19Z"/>
+      <path fill="#d26935" d="M6 80h229l20 9 5 9v20H6Z"/>
+      <path d="M8 86h235l10 5H8Z" fill="#ffce6f"/>
+      <path d="M0 114h269v12H0Z" fill="#163934"/>
+      <path d="M7 25h178" stroke="#e1c59f" stroke-width="4"/>
+      <g fill="#133b3d">
+        <rect x="22" y="37" width="66" height="36" rx="5"/><rect x="101" y="37" width="53" height="36" rx="5"/>
+        <path d="M185 73V36h14l24 37Z"/>
+      </g>
+      <path d="M28 42h54v25H28ZM107 42h41v25h-41Zm83 0h7l16 25h-23Z" class="windows" fill="#73acad"/>
+      <path d="m28 42 12 0-5 16 5 9H28Zm54 0H69l7 16-6 9h12Zm25 0h10l-4 14 4 11h-10Zm41 0h-9l4 14-4 11h9Z" fill="#ffe2a0"/>
+      <path d="M94 30v83m68-83v83m15-83v83" stroke="#193932" stroke-width="1.5"/>
+      <path d="M4 88h7v16H4Zm246 9h10v7h-10Z" fill="#ffdd8e"/>
+      <path d="M167 74h6v15h-6Zm15 3h10v4h-10Zm32-14h7v13h-7Z" fill="#163934"/>
+      <path class="light" fill="#ffdf91" d="M260 97 494 67v64l-234-27Z"/>
+      <use href="#tire" x="55" y="122"/><use href="#tire" x="213" y="122"/>
+    </g>
+    <g class="valley">
+    <path fill="#769e49" d="M0 496Q225 543 358 546T705 566L517 620H0Z"/>
+    <g class="herd">
+    <use href="#cattle" transform="translate(361 553) scale(1.05)"/>
+    <use href="#cattle" transform="translate(488 529) scale(-.71 .71)"/>
+    <use href="#cattle" transform="translate(548 539) scale(-.48 .48)"/>
+    </g>
+    <path fill="#487c47" d="M0 526Q137 553 234 579L541 620H0ZM1440 459Q1164 508 943 620H1440Z"/>
+    <path fill="#1b513c" d="M0 545Q216 586 418 610L656 620H0ZM1440 501Q1302 529 1190 575L975 620H1440Z"/>
+    <path fill="url(#flowers)" d="M0 545Q216 586 418 610L656 620H0ZM1440 501Q1302 529 1190 575L975 620H1440Z"/>
+    <g class="small-herd">
+      <use href="#cattle" transform="translate(1125 532) scale(-.87 .87)"/>
+      <use href="#cattle" transform="translate(1188 517) scale(-.53 .53)"/>
+    </g>
+    </g>
+  </svg>
+  <button type="button" class="sun-switch" hidden aria-label="Nacht in de bergen" aria-pressed="false"></button>
+  <a class="van-link" href="#buiten" aria-label="Lees over mijn camper"></a>
+</div>
+<script>
+  const sun = document.querySelector<HTMLButtonElement>('.sun-switch');
+  if (sun) {
+    sun.hidden = false;
+    sun.addEventListener('click', () => {
+      sun.setAttribute('aria-pressed', String(sun.getAttribute('aria-pressed') !== 'true'));
+    });
+  }
+</script>
+<style>
+  .scene {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    pointer-events: none;
+  }
+  svg {display: block; width: 100%}
+  .van-link, .sun-switch {position: absolute; pointer-events: auto}
+  .van-link {top: 50%; left: 66%; width: 20%; height: 25%; border-radius: 20%}
+  .sun-switch {
+    top: 21%;
+    left: 67.65%;
+    width: 15.8%;
+    height: 20%;
+    border: 0;
+    border-radius: 100% 100% 0 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .sun-switch:focus-visible, .van-link:focus-visible {outline-color: currentColor}
+  .small-herd {display: none}
+  .moon, .stars, .light {opacity: 0}
+  .scene:has([aria-pressed="true"]) {
+    .sun {fill: #fff1bd}
+    .moon {opacity: .68}
+    .light {opacity: .56}
+    .stars {opacity: 1}
+    .windows {fill: #ffce65}
+    .clouds {opacity: .12}
+    .valley {filter: brightness(.63) saturate(.72) hue-rotate(26deg)}
+  }
+  @media(prefers-reduced-motion: no-preference) {
+    .valley, .clouds, .windows, .stars, .light {transition: opacity .55s, filter .55s, fill .55s}
+    .sun, .moon {transform-origin: 1088px 244px; transition: scale .25s, opacity .55s, fill .55s}
+    .scene:has(.sun-switch:hover) :is(.sun, .moon) {scale: 1.04}
+    .scene:has(.van-link:is(:hover, :focus-visible)) .camper {animation: bounce .45s ease-out}
+    @keyframes bounce {45% {translate: 0 -7px} 80% {translate: 0 1px}}
+  }
+  @media(max-width: 740px) {
+    .scene {width: clamp(670px, 189vw, 1190px); left: auto; right: -5%; transform: none}
+    .small-herd {display: block}
+    .herd {display: none}
+  }
+</style>
