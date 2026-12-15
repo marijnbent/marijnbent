@@ -13,7 +13,7 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Schibsted Grotesk',
+      name: 'DM Sans',
       cssVariable: '--font-sans',
       weights: ['400 800'],
       styles: ['normal'],
@@ -21,12 +21,11 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: 'Caveat',
-      cssVariable: '--font-hand',
-      weights: [500],
+      name: 'Fraunces',
+      cssVariable: '--font-display',
+      weights: ['400 800'],
       styles: ['normal'],
-      fallbacks: ['Caveat fallback', 'cursive'],
-      optimizedFallbacks: false
+      fallbacks: ['Georgia', 'serif']
     }
   ],
 

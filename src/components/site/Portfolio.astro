@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import { featuredWork } from '../../data/work';
+import Mark from './Mark.astro';
+---
+<section class="wrap portfolio" id="werk">
+  <div class="fixed">
+    <h2>Wat ik maak</h2>
+    <div class="previews">
+      {featuredWork.map((item, index) => (
+        <a href={item.href} hidden={index !== 0} class:list={{ screenshot: !!item.image }}>
+          {item.image
+            ? <Image src={item.image.src} alt={item.image.alt} widths={[480, 800, 1200]} sizes="min(40vw, 530px)" />
+            : item.icon && <Image src={item.icon.src} alt={item.icon.alt} width={240} densities={[1, 2]} />}
+          <span>{item.reason}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <ul>
+    {featuredWork.map(item => (
+      <li><a href={item.href}>
+        <Mark item={item} />
+        <div>
+          <h3>{item.name}</h3>
+          <p>{item.summary ?? item.description}</p>
+        </div>
+      </a></li>
+    ))}
+  </ul>
+</section>
+<script>
+  const previews = document.querySelectorAll<HTMLAnchorElement>('.previews a');
+  document.querySelectorAll<HTMLAnchorElement>('.portfolio li a').forEach((row, index) => {
+    const show = () => previews.forEach((preview, i) => { preview.hidden = i !== index; });
+    row.addEventListener('pointerenter', show);
+    row.addEventListener('focus', show);
+  });
+</script>
+<style>
+  .portfolio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: start;
+    padding-block: var(--section);
+  }
+  .fixed {position: sticky; top: 40px}
+  .previews {margin-top: 36px}
+  .previews a:not([hidden]) {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 26px;
+    min-height: clamp(360px, 30vw, 480px);
+    background: #f0e2c6;
+    padding: 7%;
+    border-radius: var(--radius);
+  }
+  .previews a.screenshot {background: var(--tone)}
+  .previews img {width: 42%}
+  .screenshot img {width: 100%; max-height: 280px; object-fit: contain}
+  .previews span {max-width: 36ch; line-height: 1.5; text-align: center; font-size: var(--text)}
+  li a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: clamp(12px, 1.4vw, 25px);
+    padding-block: 20px;
+  }
+  li a:is(:hover, :focus-visible) h3 {text-decoration: underline; text-underline-offset: .14em; color: var(--accent)}
+  li :global(.mark) {width: clamp(50px, 4.4vw, 68px)}
+  li p {margin-top: 4px; font-size: 1rem; line-height: 1.4; color: var(--soft)}
+  @media(max-width: 850px) {
+    .portfolio {grid-template-columns: 1fr; gap: 28px; padding-block: 46px}
+    .fixed {position: static}
+    .previews {display: none}
+    li a {padding-block: 15px}
+  }
+</style>

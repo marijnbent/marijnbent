@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Mark from '../components/site/Mark.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { work, featuredWork, type WorkItem } from '../data/work';
 import { profile } from '../data/profile';
@@ -11,17 +12,23 @@ const next = featuredWork[(position + 1) % featuredWork.length];
 const schema = { '@context': 'https://schema.org', '@type': project.schemaType, '@id': `${profile.website}${project.href}#app`, name: project.name, url: project.action?.href.startsWith('https:') ? project.action.href : `${profile.website}${project.href}`, description: project.description, inLanguage: 'nl', operatingSystem: project.platform, applicationCategory: project.slug === 'bitcoin-simulator' ? 'EducationalApplication' : 'ProductivityApplication', author: { '@type': 'Person', '@id': `${profile.website}/#person`, name: profile.name } };
 ---
 <SiteLayout title={`${project.name} — Marijn Bent`} description={project.description} image={(project.image ?? project.icon)?.src} schema={schema}>
-  <article class:list={['project', 'wrap', { 'icon-project': !!project.icon }]}>
-    <a class="back" href="/#werk">Alle projecten</a>
-    <header class="project-heading">
-      {project.icon && <Image class="project-logo" src={project.icon.src} alt={project.icon.alt} width={128} densities={[1, 2]} loading="eager" />}<h1>{project.name}</h1>
-      <div><p class="project-lead">{project.description}</p>{project.action && <a class="button" href={project.action.href}>{project.action.label}</a>}</div>
+  <article class="project">
+    <header class="project-heading wrap">
+      <a class="back" href="/#werk">Alle projecten</a>
+      <div class="project-title">
+        <Mark item={project} />
+        <h1>{project.name}</h1>
+        <ul class="project-facts" aria-label="Projectgegevens"><li>{project.kind}</li><li>{project.platform}</li></ul>
+      </div>
+      <div>
+        <p class="project-lead">{project.description}</p>
+        {project.action && <a class="button" href={project.action.href}>{project.action.label}</a>}
+      </div>
     </header>
-    <ul class="project-facts" aria-label="Projectgegevens"><li>{project.kind}</li><li>{project.platform}</li></ul>
-    <div class:list={['project-story', { 'with-image': !!project.image }]}>
-      <div class="project-body"><p class="project-reason scribble">{project.reason}</p><div class="project-prose">{project.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div></div>
+    <div class:list={['project-story wrap', { 'with-image': !!project.image }]}>
+      <div class="project-body"><p class="project-reason">{project.reason}</p><div class="project-prose">{project.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div></div>
       {project.image ? <figure class="project-evidence"><Image src={project.image.src} alt={project.image.alt} widths={[600, 900, 1200]} sizes="(max-width: 760px) 100vw, min(58vw, 780px)" loading="eager" /></figure> : null}
     </div>
-    {next && <nav class="project-next" aria-label="Verder kijken"><a href={next.href}><span>Volgend project</span><strong>{next.name}</strong><span aria-hidden="true">↗</span></a></nav>}
+    {next && <nav class="project-next wrap" aria-label="Verder kijken"><a href={next.href}><Mark item={next} /><span>Volgend project</span><strong>{next.name}</strong></a></nav>}
   </article>
 </SiteLayout>

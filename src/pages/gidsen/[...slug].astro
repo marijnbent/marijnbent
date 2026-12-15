@@ -36,7 +36,7 @@ const schema = guide && {
 ---
 {!snapshot ? (
   <SiteLayout title="Tijdelijk niet beschikbaar — Marijn Bent" description="Deze pagina is tijdelijk niet beschikbaar." index={false}>
-    <section class="guides wrap"><h1>Even niet beschikbaar</h1><p>Probeer het over een minuut opnieuw.</p></section>
+    <section class="guide-head wrap"><h1>Even niet beschikbaar</h1><p>Probeer het over een minuut opnieuw.</p></section>
   </SiteLayout>
 ) : guide ? (
   <SiteLayout title={`${guide.meta.title} — Marijn Bent`} description={guide.meta.description} schema={schema} article>
@@ -44,11 +44,13 @@ const schema = guide && {
   </SiteLayout>
 ) : index ? (
   <SiteLayout title="Gidsen over AI op het werk — Marijn Bent" description="Gidsen van Marijn Bent over werken met AI." index={published.length > 0}>
-    <section class="guides wrap">
-      <h1>Gidsen</h1>
-      {published.length ? (
-        <ul class="guides-list">{published.map(item => <li><a href={item.meta.route}><h2>{item.meta.title}</h2><p>{item.meta.description}</p></a></li>)}</ul>
-      ) : <p>Nog geen gidsen.</p>}
+    <section class="guides">
+      <header class="guide-head wrap"><h1>Gidsen</h1></header>
+      <div class="wrap">
+        {published.length ? (
+          <ul class="guides-list">{published.map(item => <li><a href={item.meta.route}><h2>{item.meta.title}</h2><p>{item.meta.description}</p></a></li>)}</ul>
+        ) : <p>Nog geen gidsen.</p>}
+      </div>
     </section>
   </SiteLayout>
 ) : <NotFound />}

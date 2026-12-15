@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { WorkItem } from '../../data/work';
+interface Props { item: WorkItem }
+const {item} = Astro.props;
+---
+{item.icon ? <Image class="mark" src={item.icon.src} alt="" width={128} densities={[1, 2]} loading="eager" /> :
+item.slug === 'booklite' ?
+<svg viewBox="0 0 128 128" class="mark" aria-hidden="true">
+  <rect x="5" y="5" width="118" height="118" rx="27" fill="#f3e5d7"/>
+  <path fill="#9c5e33" d="M35 32q0-9 12-9h45q4 0 4 5v76H44q-12 0-12-11V34Z"/>
+  <path fill="#cf8755" d="M46 23h46q4 0 4 5v54H46Z"/>
+  <path d="M93 87H44a6 6 0 1 0 0 12h49Z" fill="#fffdf5"/>
+  <path fill="#784328" d="M73 87h12v24l-6-4-6 4Z"/>
+  <path stroke="#fff1d2" stroke-width="4" d="M56 40h29M56 49h17"/>
+</svg> :
+item.slug === 'yellow-store' ?
+<svg viewBox="0 0 128 128" class="mark" aria-hidden="true">
+  <rect x="5" y="5" width="118" height="118" rx="27" fill="#ffcf24"/>
+  <path fill="#152e48" d="M26 30h47l36 36a6 6 0 0 1 0 9L75 109a6 6 0 0 1-9 0L26 69Z"/>
+  <circle cx="45" cy="48" r="7" fill="#ffcf24"/>
+  <path d="m59 78 22-12" stroke="#ffcf24" stroke-width="5" stroke-linecap="round"/><g fill="#ffcf24"><circle cx="65" cy="63" r="4"/><circle cx="76" cy="81" r="4"/></g>
+</svg> : null}
